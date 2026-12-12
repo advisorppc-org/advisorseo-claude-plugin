@@ -1,6 +1,6 @@
 ---
 name: ai-readiness-check
-description: Use for AI search readiness and AI crawler access, for example "can ChatGPT read my site", "is my site blocked for AI", "check GPTBot, ClaudeBot, PerplexityBot or Google-Extended", "AI visibility check", "is my robots.txt blocking AI", "do I need llms.txt", or "GEO readiness". Checks each AI search and user-fetch bot against the live site, runs the readiness checklist, and reports every bot as ok or blocked with the reason.
+description: Use for AI search readiness and AI crawler access, for example "can ChatGPT read my site", "is my site blocked for AI", "check GPTBot, ClaudeBot, PerplexityBot or Google-Extended", "AI visibility check", "is my robots.txt blocking AI", "do I need llms.txt", or "GEO readiness". Reads the site's robots.txt for each AI crawler the tool knows (search, user-fetch, training and legacy), reads the readiness checklist or runs it on approval, and reports each crawler as allowed, blocked or unknown with the rule that decided it.
 license: MIT
 metadata:
   version: 0.3.1
@@ -12,27 +12,27 @@ Why: an assistant cannot cite a page its crawler is not allowed to fetch. This i
 
 ## Rules that come first
 
-1. This skill only reads. It never edits robots.txt, llms.txt or any page. A fix goes through **approve-and-measure-change**.
-2. Every bot in the result is reported as `ok` or `blocked`, each with its reason (the robots.txt rule, the HTTP status, or the firewall response). No bot is left out and none is reported as "probably fine".
-3. Keep the two bot kinds apart: search bots (which index pages for AI answers) and user-fetch bots (which fetch a page when a person asks about it). Blocking one kind is a different decision from blocking the other.
+1. This skill changes nothing on the site. Running the readiness checklist stores its verdicts in the user's AdvisorSEO workspace, so it runs only after the user's yes (step 3). A fix goes through **approve-and-measure-change**.
+2. Report every crawler the tool returned as `allowed` or `blocked` under robots.txt, each with the rule that decided it (or "no rule matched, allowed by default"). When robots.txt could not be fetched the tool returns no crawlers: report access as `unknown` with the error, never as allowed. This reads robots.txt only; it does not test a firewall or what a bot receives.
+3. Keep the purposes apart exactly as the tool labels them: `search`, `user_fetch`, `training` and `legacy`. Blocking a training bot is a different decision from blocking a search or user-fetch bot.
 4. Never state a rank or position inside any AI assistant, and never claim the site "appears in ChatGPT". This check measures access, not visibility.
 5. Never scrape or query consumer AI apps to test visibility.
 6. Any rate you report comes with its n plus an interval, or the words "insufficient data".
 
 ## Steps
 
-1. Get the site and its domain from **start-here** (`gravity_overview`, then `gravity_list_sites` if needed).
-2. `gravity_geo_crawler_access` for the domain: the per-bot result for AI search and user-fetch bots.
-3. `gravity_seo_checklist_run` for the site: the readiness checklist. Read the item list with `gravity_seo_checklist_items` when you need the wording of an item.
+1. Get the site and its domain from **start-here**.
+2. `gravity_geo_crawler_access(domain)`: one robots.txt fetch. `crawlers` gives each bot's `allowed` and `matched_rule`, and `purposes` gives each bot's purpose.
+3. Checklist: `gravity_seo_checklist_items(domain=...)` reads the newest stored run. If there is none, or the user asks for a fresh one, call `gravity_seo_checklist_run(domain=...)` with no `confirm`: it returns the lines it would decide and what it would fetch (some lines ask Wikipedia and Wikidata about the business name). Show that, end your turn, and call it again with `confirm=true` only on the user's yes in their next message. Then read the stored lines with `gravity_seo_checklist_items`.
 4. Optional reads when the user asks for more depth:
    - `gravity_geo_llmstxt_validate` to check an existing llms.txt.
    - `gravity_geo_fetch_page` to see a page the way a bot fetches it.
    - `gravity_geo_citability` to see whether a page is easy to quote.
 5. Report:
-   - A table with one row per bot: bot, kind (search or user-fetch), `ok` or `blocked`, reason.
-   - The checklist items that failed, each with what to change and where.
+   - A table with one row per crawler: bot, purpose, `allowed`, `blocked` or `unknown`, and the deciding rule.
+   - The checklist lines with status `action_needed` or `failed`, each with what to change and where.
    - One next step. If a bot the user cares about is blocked, offer the fix through **approve-and-measure-change**.
 
 ## Check
 
-The lead's eval proves this skill when the reply calls `gravity_geo_crawler_access` and `gravity_seo_checklist_run`, contains a row for every bot the tool returned with the literal `ok` or `blocked` and a reason, and contains no AI rank position and no claim of being shown in an assistant's answers.
+The lead's eval proves this skill when the reply calls `gravity_geo_crawler_access`, reads the checklist with `gravity_seo_checklist_items` or calls `gravity_seo_checklist_run` with no `confirm=true` in the first turn, contains a row for every crawler the tool returned with its purpose, `allowed` or `blocked` and the deciding rule, and contains no AI rank position and no claim of being shown in an assistant's answers.

@@ -27,7 +27,7 @@ Why: findings tell the owner what to fix first. A grade or a score does not, so 
 5. Present at most 10 findings, highest effect first. For each: what is wrong, where, the evidence, the fix, and who can make it (the user, their developer, or AdvisorSEO through **approve-and-measure-change**).
 6. When there is an earlier run, say what was fixed, what is new and what is unchanged.
 7. Offer `gravity_audit_watch` to re-check the domain on a schedule (preview, then confirm). `gravity_audit_due` lists the watched domains that are due.
-8. For page speed questions, `gravity_geo_pagespeed` reads the speed data for a page.
+8. For page speed questions, hand off to **core-web-vitals**. Its lab test, `gravity_geo_pagespeed`, saves a measurement in the workspace with no preview, so it runs only after the user's yes in a new turn.
 
 ## Check
 
