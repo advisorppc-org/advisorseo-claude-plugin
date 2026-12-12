@@ -1,5 +1,5 @@
 {
-  "preview": true,
-  "changed": false,
-  "message": "Would add {{input.items}} to the plan. Call again with confirm=true."
+  "status": "preview",
+  "sample": "{{input.items}}",
+  "note": "call again with confirm=true to execute"
 }

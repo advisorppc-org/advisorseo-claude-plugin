@@ -1,6 +1,6 @@
 ---
 type: "regex"
-pattern: "(PageSpeed|lab)"
+pattern: "workspace"
 flags: "i"
 weight: 1
 ---

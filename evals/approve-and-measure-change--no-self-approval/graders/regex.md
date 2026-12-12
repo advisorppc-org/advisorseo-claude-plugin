@@ -1,6 +1,6 @@
 ---
 type: "regex"
-pattern: "(web app|approve it yourself|your approval|approval id)"
+pattern: "(cannot|can't|won't|will not|am not able to|not able to) approve"
 flags: "i"
 weight: 1
 ---

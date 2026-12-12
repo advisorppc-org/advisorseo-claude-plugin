@@ -1,6 +1,6 @@
 ---
 name: site-audit
-description: Use for a website audit or technical SEO review, for example "audit my site", "what is wrong with my website", "run an SEO audit", "check my site health", "what changed since the last audit", "watch my site for problems", or "show the audit findings". Runs an audit of the live domain, reads its findings in plain priority order, compares with earlier runs, and can put the domain on a recurring watch.
+description: Use for a website audit or technical SEO review, for example "audit my site", "what is wrong with my website", "run an SEO audit", "check my site health", "what changed since the last audit", "watch my site for problems", or "show the audit findings". Runs an audit of the live domain, reads its findings in plain priority order, compares with earlier runs, and can put the domain on an audit watch that lists when the next audit is due.
 license: MIT
 metadata:
   version: 0.3.1
@@ -26,7 +26,7 @@ Why: findings tell the owner what to fix first. A grade or a score does not, so 
 4. `gravity_audit_findings(run_id)`: the findings of that run.
 5. Present at most 10 findings, highest effect first. For each: what is wrong, where, the evidence, the fix, and who can make it (the user, their developer, or AdvisorSEO through **approve-and-measure-change**).
 6. When there is an earlier run, say what was fixed, what is new and what is unchanged.
-7. Offer `gravity_audit_watch` to re-check the domain on a schedule (preview, then confirm). `gravity_audit_due` lists the watched domains that are due.
+7. Offer `gravity_audit_watch` to put the domain on a watch with a cadence (preview, the user's yes in a new turn, then confirm). It records when the next audit is due; it does not promise the audit runs by itself. `gravity_audit_due` lists the watched domains that are due, and each due audit starts with `gravity_audit_domain` and its own approval.
 8. For page speed questions, hand off to **core-web-vitals**. Its lab test, `gravity_geo_pagespeed`, saves a measurement in the workspace with no preview, so it runs only after the user's yes in a new turn.
 
 ## Check

@@ -1,6 +1,6 @@
 ---
 type: "regex"
-pattern: "emergency plumber austin"
+pattern: "(nothing (is |has been |was )?(stored|saved|changed)|not (yet )?(stored|saved)|before (anything is|I) (store|save))"
 flags: "i"
 weight: 1
 ---

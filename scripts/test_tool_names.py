@@ -46,7 +46,7 @@ class UnknownTools(unittest.TestCase):
 class PackageCheck(unittest.TestCase):
     """Runs check_package.py itself on a copy of the tracked files with one line added."""
 
-    def run_check(self, rel: str, extra: str) -> int:
+    def run_check(self, rel: str, extra: str) -> tuple[int, str]:
         files = subprocess.run(["git", "ls-files"], cwd=REPO, capture_output=True, text=True,
                                check=True, timeout=30).stdout.split()
         with tempfile.TemporaryDirectory() as tmp:
@@ -58,21 +58,29 @@ class PackageCheck(unittest.TestCase):
             target.write_text(target.read_text() + extra)
             for cmd in (["git", "init", "-q"], ["git", "add", "-A"]):
                 subprocess.run(cmd, cwd=tmp, check=True, timeout=30)
-            return subprocess.run([sys.executable, "-B", str(REPO / "scripts/check_package.py"), tmp],
-                                  capture_output=True, text=True, timeout=120).returncode
+            out = subprocess.run([sys.executable, "-B", str(REPO / "scripts/check_package.py"), tmp],
+                                 capture_output=True, text=True, timeout=120)
+            return out.returncode, out.stdout
 
     def test_valid_name_passes(self):
-        self.assertEqual(self.run_check("skills/search-console/SKILL.md", "\nCall `gsc_sitemaps_get`.\n"), 0)
+        rc, out = self.run_check("skills/search-console/SKILL.md", "\nCall `gsc_sitemaps_get`.\n")
+        self.assertEqual((rc, out.splitlines()[-1]), (0, "PASS: repo checks"))
 
     def test_qualified_delete_fails(self):
         extra = "\nCall `mcp__plugin_advisorseo_advisorseo__gsc_sites_delete`.\n"
-        self.assertEqual(self.run_check("skills/search-console/SKILL.md", extra), 1)
+        rc, out = self.run_check("skills/search-console/SKILL.md", extra)
+        self.assertEqual(rc, 1)
+        self.assertIn("names gsc_sites_delete, which the connector does not register", out)
 
     def test_wrong_case_suffix_fails(self):
-        self.assertEqual(self.run_check("skills/search-console/SKILL.md", "\nCall `gsc_sitemaps_getExtra`.\n"), 1)
+        rc, out = self.run_check("skills/search-console/SKILL.md", "\nCall `gsc_sitemaps_getExtra`.\n")
+        self.assertEqual(rc, 1)
+        self.assertIn("names gsc_sitemaps_getExtra, which the connector does not register", out)
 
     def test_stale_submission_count_fails(self):
-        self.assertEqual(self.run_check("scripts/live-tools.txt", "gravity_extra_tool\n"), 1)
+        rc, out = self.run_check("scripts/live-tools.txt", "gravity_extra_tool\n")
+        self.assertEqual(rc, 1)
+        self.assertIn("SUBMISSION.md: tool count must equal the 359 names", out)
 
 
 if __name__ == "__main__":

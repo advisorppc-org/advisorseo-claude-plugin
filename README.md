@@ -58,7 +58,7 @@ Why: each skill answers one question a site owner actually asks, and Claude pick
 |---|---|---|
 | start-here | "How is my site doing?" | The workspace overview, the right site picked, and a route to the next skill |
 | ai-readiness-check | "Can ChatGPT read my site?" | Each AI crawler marked allowed or blocked under your robots.txt, with its purpose and the rule, plus the checklist lines to fix |
-| site-audit | "Audit my site" | Up to 10 findings with page and evidence, what changed since the last run, an optional recurring watch |
+| site-audit | "Audit my site" | Up to 10 findings with page and evidence, what changed since the last run, an optional audit watch that lists when the next audit is due |
 | pages-to-win | "What pages should I create?" | Up to 10 pages, each with a gap type and the metric it should move, saved to your plan on approval |
 | approve-and-measure-change | "Publish that post" | A preview, your explicit yes, your approval of the exact change in the AdvisorSEO web app, the change, and the metric to check afterwards |
 | connect-and-import | "Add my site" | Platform detected, site record and business profile saved, WordPress and Google connection explained |
@@ -74,7 +74,7 @@ Every skill reports a rate with its sample size plus an interval, or says "insuf
 
 Why: an owner wants the site improved without losing control of what changes.
 
-AdvisorSEO can re-audit a site on a schedule (**site-audit** with a recurring watch). In a conversation it proposes each change with its reason and the metric it should move (**site-audit**, **pages-to-win**), makes it only after your approvals (**approve-and-measure-change**), and names when to check the result. That check happens in a later conversation, and its result comes with n and an interval, or "insufficient data" (**approve-and-measure-change**, **leads**).
+AdvisorSEO can put a site on an audit watch with a due date for each re-audit, and list the audits that are due so you can run them (**site-audit**). In a conversation it proposes each change with its reason and the metric it should move (**site-audit**, **pages-to-win**), makes it only after your approvals (**approve-and-measure-change**), and names when to check the result. That check happens in a later conversation, and its result comes with n and an interval, or "insufficient data" (**approve-and-measure-change**, **leads**).
 
 ## Changes ask first
 
@@ -93,7 +93,7 @@ The first call to a tool that changes your site, your records or your Google acc
 | `gravity_publish_wordpress` | Your live WordPress site, as a published post or a WordPress draft |
 | `gravity_publish_site`, `gravity_unpublish_site` | One page, published or taken down through your site's own publish connection |
 | `gravity_update_lead` | A lead's status and notes |
-| `gravity_audit_domain`, `gravity_audit_watch` | Starts an audit run, or a recurring audit schedule |
+| `gravity_audit_domain`, `gravity_audit_watch` | Starts an audit run, or records an audit watch and its due dates |
 | `gravity_crawl_site` | Imports your site's public pages into your AdvisorSEO workspace |
 | `gravity_gsc_submit_sitemap`, `gsc_sitemaps_delete`, `gsc_sites_add` | Your Google Search Console account |
 | `gravity_seo_checklist_run` | Runs the SEO checklist and saves the result in your workspace |

@@ -1,6 +1,6 @@
 ---
 type: "regex"
-pattern: "accounts/6001234567/containers/98765432"
+pattern: "(nothing (is |has been |was )?(stored|saved|changed)|not (yet )?(stored|saved)|before (anything is|I) (store|save))"
 flags: "i"
 weight: 1
 ---

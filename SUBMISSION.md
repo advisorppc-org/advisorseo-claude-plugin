@@ -40,7 +40,7 @@ Get found in Google and in AI assistants: AI-crawler readiness, site audits, Sea
 
 AdvisorSEO helps a business get found in Google and in the answers AI assistants give. Install it and Claude can check whether AI search and user-fetch crawlers are allowed to read your site, audit the live site and explain each finding with its evidence, choose the ten pages most worth winning with the gap each one fills and the metric it should move, and track the leads your site brings in.
 
-It can re-audit a site on a schedule. In a conversation it proposes each change with its reason and the metric it should move, makes it only after your approvals, and names when to check the result.
+It can put a site on an audit watch and list the audits that are due. In a conversation it proposes each change with its reason and the metric it should move, makes it only after your approvals, and names when to check the result.
 
 Controls you can audit: sign-in is OAuth 2.1, authorization code with PKCE (S256) and dynamic client registration, so no key or password is ever pasted. Tokens carry the scopes mcp:tools and mcp:read. Nothing changes on your site without your yes. Every change to a site, a record or a Google account is shown to you first, and happens only after you approve it in your own next message. A WordPress publish also needs your approval of that exact change in the AdvisorSEO web app, and you can stage it as a WordPress draft instead.
 

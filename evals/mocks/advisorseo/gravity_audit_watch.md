@@ -1,5 +1,5 @@
 {
-  "preview": true,
-  "changed": false,
-  "message": "Would re-audit brightplumbing.example weekly. Call again with confirm=true."
+  "status": "preview",
+  "would_set": {"domain": "brightplumbing.example", "cadence": "weekly", "watch_enabled": true},
+  "note": "call again with confirm=true to execute"
 }
