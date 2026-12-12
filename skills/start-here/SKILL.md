@@ -3,7 +3,7 @@ name: start-here
 description: Use first in any AdvisorSEO conversation, for example "what can AdvisorSEO do", "how is my site doing", "where do I start", "show my SEO workspace", "which sites do I have", or any SEO, AI search, AI visibility, site audit, keyword, content or lead request where no site has been picked yet. Reads the workspace overview, picks the right site, and routes to the skill that fits the request.
 license: MIT
 metadata:
-  version: 0.3.0
+  version: 0.3.1
 ---
 
 # Start here: the first-call recipe

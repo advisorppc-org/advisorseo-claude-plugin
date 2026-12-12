@@ -22,7 +22,7 @@ Order: submit the MCP connector first, then the plugin paired with it. Updates s
 | Slug | advisorseo |
 | Repository | https://github.com/advisorppc-org/advisorseo-claude-plugin (must be public before the listing goes live) |
 | Tracked branch | main |
-| Version | 0.3.0 |
+| Version | 0.3.1 |
 | License | MIT |
 | Icon | `icon.png`, 512 by 512 PNG, 4,790 bytes (the advisorseo.ai site icon) |
 | Homepage | https://advisorseo.ai |

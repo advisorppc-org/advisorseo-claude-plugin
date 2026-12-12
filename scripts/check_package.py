@@ -11,15 +11,17 @@ import subprocess
 import sys
 from pathlib import Path
 
+from tool_names import unknown_tools
+
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
 errors: list[str] = []
+# Regenerated from the connector source registry (every name its /mcp server registers by
+# default), not from a live tools/list. A skill may name only these.
 LIVE = set((ROOT / "scripts/live-tools.txt").read_text().split())
 ALLOWED_FM = {"name", "description", "license", "metadata"}
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg"}
 BANNED_EXT = {".zip", ".pdf", ".ico", ".tar", ".gz", ".tgz", ".exe", ".bin", ".dll", ".so", ".dylib", ".jar", ".whl"}
 REPO_SLUG = "advisorppc-org/advisorseo-claude-plugin"
-# Every wire prefix a skill may name. Hyphenated words such as gtm-container never match.
-TOOL_NAME = r"\b(?:gravity|gtm|ga4|gsc|crux)_[a-z0-9_]+"
 
 
 def fail(msg: str) -> None:
@@ -110,9 +112,8 @@ for s in skills:
         fail(f"{s.relative_to(ROOT)}: no Check section")
     if "insufficient data" not in body:
         fail(f"{s.relative_to(ROOT)}: no 'insufficient data' rule")
-    for tool in set(re.findall(TOOL_NAME, text)):
-        if tool not in LIVE:
-            fail(f"{s.relative_to(ROOT)}: names {tool}, which is not a deployed tool")
+    for tool in sorted(unknown_tools(text, LIVE)):
+        fail(f"{s.relative_to(ROOT)}: names {tool}, which the connector does not register")
     listing_words(s, text)
 
 # 5. Listing copy
@@ -138,9 +139,8 @@ for f in ("README.md", "SUBMISSION.md", ".claude-plugin/plugin.json", ".claude-p
 # Skills may name "AI rank" only inside the rule that forbids stating one.
 for s in skills:
     banned_words(s, s.read_text(), allow_ai_rank=True)
-for tool in set(re.findall(TOOL_NAME, (ROOT / "README.md").read_text())):
-    if tool not in LIVE:
-        fail(f"README.md: names {tool}, which is not a deployed tool")
+for tool in sorted(unknown_tools((ROOT / "README.md").read_text(), LIVE)):
+    fail(f"README.md: names {tool}, which the connector does not register")
 words = len(re.findall(r"[A-Za-z][A-Za-z'-]*", strip_code((ROOT / "README.md").read_text())))
 if words < 40:
     fail(f"README.md: {words} words outside code blocks (needs 40 or more)")

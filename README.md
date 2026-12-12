@@ -94,7 +94,7 @@ The first call to a tool that changes your site, your records or your Google acc
 | `gravity_update_lead` | A lead's status and notes |
 | `gravity_audit_domain`, `gravity_audit_watch` | Starts an audit run, or a recurring audit schedule |
 | `gravity_crawl_site` | Imports your site's public pages into your AdvisorSEO workspace |
-| `gravity_gsc_submit_sitemap`, `gsc_sitemaps_delete`, `gsc_sites_add`, `gsc_sites_delete` | Your Google Search Console account |
+| `gravity_gsc_submit_sitemap`, `gsc_sitemaps_delete`, `gsc_sites_add` | Your Google Search Console account |
 | `gravity_seo_checklist_run` | Runs the SEO checklist and saves the result in your workspace |
 | `gravity_geo_pagespeed` | Saves a PageSpeed measurement in your workspace, with no preview |
 | `gravity_google_set_properties` | Records the Google properties chosen for a site |

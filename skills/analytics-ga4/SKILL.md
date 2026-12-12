@@ -3,7 +3,7 @@ name: analytics-ga4
 description: Use for Google Analytics 4 work on a connected site, for example "how many sessions from organic search", "which landing pages convert", "what is happening on my site right now", "mark this event as a key event", "add a custom dimension", "check my GA4 setup", "what is my data retention". Reads reports, realtime and property settings, and changes GA4 configuration after approval. Not for Search Console queries (use search-console).
 license: MIT
 metadata:
-  version: 0.3.0
+  version: 0.3.1
 ---
 
 # GA4 analytics
@@ -21,7 +21,7 @@ Why: traffic only matters when it is tied to what visitors did, and GA4 setup er
 
 1. Get the site from **start-here**. `gravity_google_connection(site_id)` shows the connection and the chosen property.
 2. Not connected, or `needs_reconsent`: hand the site owner the link and wait.
-3. No property set: `ga4_account_summaries_list(site_id)`, ask which property, then `gravity_google_set_properties`.
+3. No property set: `ga4_account_summaries_list(site_id)`, ask which property, then `gravity_google_set_properties`. It stores the choice: Show the preview, wait for the user's yes in a new turn, then call again with `confirm=true`.
 4. Reports: `ga4_get_metadata` for valid field names, then `gravity_ga4_report`. `ga4_check_compatibility` explains a refused combination. `ga4_realtime_report` covers the last 30 minutes. `ga4_run_pivot_report` covers cross-tabs.
 5. Setup review: `ga4_streams_list`, `ga4_streams_get_enh_meas`, `ga4_key_events_list`, `ga4_get_retention`, `ga4_audiences_list`, and `ga4_accounts_change_history` for who changed what. Report each gap with the setting and its current value.
 6. Changes: `ga4_key_events_create`, `ga4_custom_dims_create`, `ga4_custom_metrics_create`, `ga4_update_retention`, `ga4_streams_update_enh_meas`, each preview first.

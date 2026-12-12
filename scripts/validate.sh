@@ -13,6 +13,8 @@ if command -v claude >/dev/null 2>&1; then
 else
   echo "== claude CLI not found; skipping the CLI validator (repo checks still run)"
 fi
+echo "== tool name check tests"
+python3 scripts/test_tool_names.py || status=1
 echo "== repo checks"
 python3 scripts/check_package.py . || status=1
 exit $status
