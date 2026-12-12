@@ -96,7 +96,7 @@ Why: every control named in listing copy must be checkable today, and no certifi
 |---|---|
 | OAuth 2.1, authorization code with PKCE S256, dynamic client registration | https://mcp.advisorseo.ai/.well-known/oauth-authorization-server (`code_challenge_methods_supported: ["S256"]`, `registration_endpoint`); stated on /docs and /privacy |
 | Scoped tokens (`mcp:tools`, `mcp:read`) | same metadata, `scopes_supported` |
-| Approval before any site write | preview-first write tools with `confirm=true`, required by every skill; live publishes also need a web-app approval the connector checks; evals/ guards test the first turn of 20 of the 33 write tools the skills name |
+| Approval before any site write | preview-first write tools with `confirm=true`, required by every skill; live publishes also need a web-app approval the connector checks; evals/ guards test the first turn of 21 of the 33 write tools the skills name |
 | WordPress application password stored encrypted and revocable | stated on /privacy and /docs |
 | Data-handling table | README.md, "Data flow" |
 
