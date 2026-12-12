@@ -15,9 +15,9 @@
   "decided": 43,
   "pending": 0,
   "by_status": {
-   "done": 39,
-   "needs_human": 1,
-   "needs_data": 1,
+   "needs_human": 3,
+   "done": 32,
+   "needs_data": 6,
    "action_needed": 2
   }
  },
@@ -29,9 +29,17 @@
    "section": "basics",
    "position": 1,
    "title": "Set up GSC and Bing",
-   "status": "done",
-   "summary": "checked; nothing to change",
-   "detail": {},
+   "status": "needs_human",
+   "summary": "no verification tag seen on the homepage; creating and verifying the properties is an account step",
+   "detail": {
+    "verification_seen": {},
+    "sitemap_in_robots": [],
+    "evidence_note": "a tag found is evidence of setup, a tag missing is not proof of its absence",
+    "steps": [
+     "Search Console: add the property at search.google.com/search-console, verify it (DNS record recommended), and submit the sitemap URL",
+     "Bing Webmaster Tools: sign in at bing.com/webmasters and import the verified Search Console property, which needs no second verification"
+    ]
+   },
    "checked_at": "2026-10-11 08:04:00+00"
   },
   {
@@ -118,9 +126,14 @@
    "section": "keywords",
    "position": 8,
    "title": "Identify competitor keywords",
-   "status": "done",
-   "summary": "checked; nothing to change",
-   "detail": {},
+   "status": "needs_data",
+   "summary": "competitor keyword discovery needs a keyword index with per-domain rankings, which AdvisorSEO does not hold",
+   "detail": {
+    "source": "a keyword index (Semrush, Ahrefs, or the Google Ads Keyword Planner)",
+    "stored_keywords": 0,
+    "by_source": {},
+    "note": "no AdvisorSEO site is registered for this domain, so no keywords are stored; register it with gravity_create_site and add keywords with gravity_add_keywords"
+   },
    "checked_at": "2026-10-11 08:04:00+00"
   },
   {
@@ -178,9 +191,16 @@
    "section": "keywords",
    "position": 13,
    "title": "Find questions (PAA, Reddit)",
-   "status": "done",
-   "summary": "checked; nothing to change",
-   "detail": {},
+   "status": "needs_data",
+   "summary": "People Also Ask and Reddit threads need a search results or Reddit source, which AdvisorSEO does not hold",
+   "detail": {
+    "source": "a SERP feature source for People Also Ask; the Reddit search API for threads",
+    "questions_the_site_answers": {
+     "count": 0,
+     "items": [],
+     "truncated": false
+    }
+   },
    "checked_at": "2026-10-11 08:04:00+00"
   },
   {
@@ -468,9 +488,11 @@
    "section": "links",
    "position": 37,
    "title": "Do a backlink gap analysis",
-   "status": "done",
-   "summary": "checked; nothing to change",
-   "detail": {},
+   "status": "needs_data",
+   "summary": "a backlink gap analysis needs a backlink index, which AdvisorSEO does not hold",
+   "detail": {
+    "source": "a backlink index (Ahrefs, Semrush, Moz, or Search Console's Links report exported by the owner)"
+   },
    "checked_at": "2026-10-11 08:04:00+00"
   },
   {
@@ -480,9 +502,14 @@
    "section": "links",
    "position": 38,
    "title": "Turn mentions into backlinks",
-   "status": "done",
-   "summary": "checked; nothing to change",
-   "detail": {},
+   "status": "needs_data",
+   "summary": "turning mentions into links needs a web mention source; no verified presence on Wikipedia or Wikidata",
+   "detail": {
+    "source": "a brand mention monitor or a backlink index's unlinked-mentions report",
+    "brand_name": null,
+    "verified": {},
+    "unverified": []
+   },
    "checked_at": "2026-10-11 08:04:00+00"
   },
   {
@@ -492,9 +519,11 @@
    "section": "links",
    "position": 39,
    "title": "Find new link opportunities",
-   "status": "done",
-   "summary": "checked; nothing to change",
-   "detail": {},
+   "status": "needs_data",
+   "summary": "finding link opportunities needs a backlink index, which AdvisorSEO does not hold",
+   "detail": {
+    "source": "a backlink index (Ahrefs, Semrush, Moz, or Search Console's Links report exported by the owner)"
+   },
    "checked_at": "2026-10-11 08:04:00+00"
   },
   {
@@ -504,9 +533,19 @@
    "section": "links",
    "position": 40,
    "title": "Optimize Google Business Profile",
-   "status": "done",
-   "summary": "checked; nothing to change",
-   "detail": {},
+   "status": "needs_human",
+   "summary": "on-site entity schema present: LocalBusiness; the profile itself is owned inside a Google account",
+   "detail": {
+    "entity_schema": [
+     "LocalBusiness"
+    ],
+    "steps": [
+     "claim or open the profile at business.google.com and verify ownership",
+     "match the name, address and phone on the profile to the site's schema exactly",
+     "add categories, hours, photos and a link to the site"
+    ],
+    "on_site_fix": null
+   },
    "checked_at": "2026-10-11 08:04:00+00"
   },
   {

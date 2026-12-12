@@ -57,7 +57,7 @@ Why: each skill answers one question a site owner actually asks, and Claude pick
 | Skill | Ask it like this | What you get |
 |---|---|---|
 | start-here | "How is my site doing?" | The workspace overview, the right site picked, and a route to the next skill |
-| ai-readiness-check | "Can ChatGPT read my site?" | Each AI crawler marked allowed or blocked at your site root under robots.txt, with its purpose, the rule and any paths still blocked, plus the checklist lines to fix |
+| ai-readiness-check | "Can ChatGPT read my site?" | Each AI crawler marked allowed or blocked at your site root under robots.txt, with its purpose, the rule and whether some paths are still blocked, plus the checklist lines to fix |
 | site-audit | "Audit my site" | Up to 10 findings with where each was observed and its evidence, what changed since the last run, an optional audit watch that lists when the next audit is due |
 | pages-to-win | "What pages should I create?" | Up to 10 pages, each with a gap type and the metric it should move, saved to your plan on approval |
 | approve-and-measure-change | "Publish that post" | A preview, your explicit yes, your approval of the exact change in the AdvisorSEO web app, the change, and the metric to check afterwards |

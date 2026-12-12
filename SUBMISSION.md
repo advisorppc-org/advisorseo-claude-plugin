@@ -52,7 +52,7 @@ The plugin bundles the AdvisorSEO connector and eleven skills: start-here, ai-re
 
 ### Use cases
 
-1. "Can ChatGPT and Claude read my site?" Each AI crawler is marked allowed or blocked at the site root under robots.txt, with the rule and any paths still blocked.
+1. "Can ChatGPT and Claude read my site?" Each AI crawler is marked allowed or blocked at the site root under robots.txt, with the rule and whether some paths are still blocked.
 2. "Audit my site." Up to ten findings with where each was observed, its evidence and fix, compared with the last run.
 3. "What pages should I create?" Up to ten pages, each with a gap type and the metric it should move.
 4. "Publish that post." A preview, your approval, the publish, and the metric to watch.

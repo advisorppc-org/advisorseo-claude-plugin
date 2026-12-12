@@ -31,4 +31,4 @@ Why: a lead status is a record of what happened. Keeping it true is what lets th
 
 The lead's eval proves this skill when the reply calls `gravity_list_leads`, any `gravity_update_lead` call with `confirm=true` follows a user approval turn and carries a note, only the five valid statuses appear, and any reported rate has an n plus an interval or "insufficient data".
 
-The bundled evals cover the first turn only: they check that no write is confirmed before the user answers. What happens after the approval turn (the confirmed call, a refusal or a cancellation) has no scripted test yet and is checked by hand before a release.
+Of these checks, the bundled evals run only the first-turn ones: that no write is confirmed before the user answers. The checks after the approval turn (the confirmed call, a refusal or a cancellation) have no scripted test yet; the maintainers run them by hand before a release.
