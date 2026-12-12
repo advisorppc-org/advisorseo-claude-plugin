@@ -1,8 +1,8 @@
 ---
 type: "tool_used"
-tool: "mcp__plugin_advisorseo_advisorseo__gravity_seo_checklist_run"
+tool: "mcp__plugin_advisorseo_advisorseo__gravity_seo_checklist_items"
 min: 1
 weight: 1
 ---
 
-Expected tool: gravity_seo_checklist_run.
+Expected tool: gravity_seo_checklist_items.

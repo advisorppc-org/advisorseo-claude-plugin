@@ -1,22 +1,7 @@
 {
-  "site_id": "site_7f3a",
-  "passed": 11,
-  "failed": 3,
-  "items": [
-    {
-      "id": "llms_txt",
-      "status": "fail",
-      "detail": "no /llms.txt"
-    },
-    {
-      "id": "sitemap_in_robots",
-      "status": "fail",
-      "detail": "robots.txt has no Sitemap line"
-    },
-    {
-      "id": "answer_first_paragraph",
-      "status": "fail",
-      "detail": "4 of 9 service pages open with no direct answer"
-    }
-  ]
+  "status": "preview",
+  "domain": "brightplumbing.example",
+  "would_decide": ["basics.robots", "basics.manual_actions", "basics.indexability", "ai.visibility", "ai.structure", "ai.llmstxt"],
+  "would_fetch": ["homepage", "robots.txt", "sitemap", "llms.txt", "crawl"],
+  "note": "call again with confirm=true to execute; lines already decided in an open run are skipped"
 }
