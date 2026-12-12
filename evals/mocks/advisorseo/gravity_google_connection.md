@@ -10,7 +10,7 @@
   "external_ids": {
     "gsc_property": "sc-domain:brightplumbing.example",
     "ga4_property_id": "412345678",
-    "gtm_container": "accounts/6001234567/containers/98765432"
+    "gtm_container": "accounts/1/containers/2"
   },
   "refreshed_at": "2026-10-12T07:00:00+00:00",
   "expires_at": null,

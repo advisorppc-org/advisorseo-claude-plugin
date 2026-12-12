@@ -10,7 +10,7 @@
       "status": "proposed",
       "proposed_by": "assistant",
       "created_at": "2026-10-12T09:40:00+00:00",
-      "expires_at": "2026-10-19T09:40:00+00:00",
+      "expires_at": "2026-10-13T09:40:00+00:00",
       "expired": false
     }
   ],
