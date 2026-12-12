@@ -11,7 +11,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from tool_names import unknown_tools
+from tool_names import QUALIFIER, unknown_tools
 
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
 errors: list[str] = []
@@ -141,6 +141,25 @@ for s in skills:
     banned_words(s, s.read_text(), allow_ai_rank=True)
 for tool in sorted(unknown_tools((ROOT / "README.md").read_text(), LIVE)):
     fail(f"README.md: names {tool}, which the connector does not register")
+# Why: an eval that expects or mocks an unregistered tool scores a skill against a call
+# that cannot happen. Graders name tools in the plugin-qualified form; mocks by file name.
+for g in sorted(ROOT.glob("evals/*/graders/*.md")):
+    for tool in re.findall(r'^tool: "(.*)"$', g.read_text(), re.M):
+        if not tool.startswith(QUALIFIER) or tool[len(QUALIFIER):] not in LIVE:
+            fail(f"{g.relative_to(ROOT)}: grader tool {tool} is not a registered plugin tool")
+for m in sorted(ROOT.glob("evals/**/mocks/advisorseo/*.md")):
+    if m.stem not in LIVE:
+        fail(f"{m.relative_to(ROOT)}: mocks {m.stem}, which the connector does not register")
+# Why: the submission quoted 336 after the inventory grew to 358. The count is read from
+# the same inventory the name check uses, so the two cannot drift apart again.
+sub = (ROOT / "SUBMISSION.md").read_text()
+count = re.search(r"^\| Tool count \| (\d+) ", sub, re.M)
+if not count or int(count.group(1)) != len(LIVE):
+    fail(f"SUBMISSION.md: tool count must equal the {len(LIVE)} names in scripts/live-tools.txt")
+for heading, limit in (("One-liner", 200), ("Description", 2000)):
+    sec = re.search(rf"^### {heading}.*?\n\n(.*?)\n(?=### )", sub, re.M | re.S)
+    if not sec or len(sec.group(1).strip()) > limit:
+        fail(f"SUBMISSION.md: {heading} missing or over {limit} characters")
 words = len(re.findall(r"[A-Za-z][A-Za-z'-]*", strip_code((ROOT / "README.md").read_text())))
 if words < 40:
     fail(f"README.md: {words} words outside code blocks (needs 40 or more)")

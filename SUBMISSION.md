@@ -12,7 +12,7 @@ Order: submit the MCP connector first, then the plugin paired with it. Updates s
 | Server URL | https://mcp.advisorseo.ai/mcp |
 | Transport | Streamable HTTP, https only |
 | Authentication | OAuth (sign-in and consent at app.advisorseo.ai) |
-| Tool count | 336 (read-only and write tools, annotated; writes to a site, a record or a Google account preview first) |
+| Tool count | 358 (the default tool registry of the connector source, counted from `scripts/live-tools.txt`; check the deployed `tools/list` before quoting a live count) |
 
 ## 2. Plugin submission
 
