@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 from tool_names import QUALIFIER, unknown_tools
+from grader_check import JS_FLAGS, js_compile_errors, js_patterns, parse_header
 
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
 errors: list[str] = []
@@ -143,10 +144,16 @@ for tool in sorted(unknown_tools((ROOT / "README.md").read_text(), LIVE)):
     fail(f"README.md: names {tool}, which the connector does not register")
 # Why: an eval that expects or mocks an unregistered tool scores a skill against a call
 # that cannot happen. Graders name tools in the plugin-qualified form; mocks by file name.
+HEADERS = {}
 for g in sorted(ROOT.glob("evals/*/graders/*.md")):
-    for tool in re.findall(r'^tool: "(.*)"$', g.read_text(), re.M):
-        if not tool.startswith(QUALIFIER) or tool[len(QUALIFIER):] not in LIVE:
-            fail(f"{g.relative_to(ROOT)}: grader tool {tool} is not a registered plugin tool")
+    header, header_errors = parse_header(g.read_text(encoding="utf-8"))
+    HEADERS[g] = header
+    for e in header_errors:
+        fail(f"{g.relative_to(ROOT)}: {e}")
+    tool = header.get("tool")
+    if tool is not None and (not isinstance(tool, str) or not tool.startswith(QUALIFIER)
+                             or tool[len(QUALIFIER):] not in LIVE):
+        fail(f"{g.relative_to(ROOT)}: grader tool {tool} is not a registered plugin tool")
 for m in sorted(ROOT.glob("evals/**/mocks/advisorseo/*.md")):
     if m.stem not in LIVE:
         fail(f"{m.relative_to(ROOT)}: mocks {m.stem}, which the connector does not register")
@@ -180,29 +187,23 @@ for p in tracked():
 # 6. Eval graders
 # Why: the eval runner compiles patterns as JavaScript, so an inline (?i) throws, the grader fails, and no
 # skill can pass the case. CI never runs evals, so this is the only check that sees it before a release.
-for g in sorted(ROOT.glob("evals/*/graders/*.md")):
-    head = g.read_text(encoding="utf-8").split("---")[1]
-    if 'type: "regex"' not in head:
-        continue
-    found = re.search(r'^pattern: "(.*)"$', head, re.M)
+to_compile = []
+for g, header in HEADERS.items():
     rel = g.relative_to(ROOT)
-    if not found:
+    if header.get("type") == "regex" and not isinstance(header.get("pattern"), str):
         fail(f"{rel}: regex grader with no pattern")
-        continue
-    pattern = found.group(1).encode().decode("unicode_escape")
-    if re.search(r"\(\?[a-zA-Z]+\)", pattern):
-        fail(f"{rel}: inline flags throw in the eval runner; use a flags field")
-    flags = re.search(r'^flags: "(.*)"$', head, re.M)
-    if flags and set(flags.group(1)) - set("dgimsuvy"):
+    flags = header.get("flags", "")
+    if not isinstance(flags, str) or set(flags) - JS_FLAGS:
         fail(f"{rel}: flags the eval runner does not know")
-    if "(?P<" in pattern:
-        fail(f"{rel}: Python-only named group; the eval runner uses JavaScript")
-    try:
-        re.compile(pattern)
-    except re.error as e:
-        fail(f"{rel}: pattern does not compile: {e}")
+    for n, (pattern, fl) in enumerate(js_patterns(header)):
+        if re.search(r"\(\?[a-zA-Z]+\)", pattern):
+            fail(f"{rel}: inline flags throw in the eval runner; use a flags field")
+        to_compile.append((f"{rel}#{n}", pattern, fl if isinstance(fl, str) and not set(fl) - JS_FLAGS else ""))
+for ident, err in js_compile_errors(to_compile):
+    fail(f"{ident}: pattern does not compile as JavaScript: {err}")
 
-print(f"skills: {len(skills)}; README words outside code: {words}; tracked files: {len(tracked())}")
+print(f"skills: {len(skills)}; README words outside code: {words}; tracked files: {len(tracked())}; "
+      f"grader headers: {len(HEADERS)}; patterns compiled as JavaScript: {len(to_compile)}")
 if errors:
     print("FAIL")
     for e in errors:

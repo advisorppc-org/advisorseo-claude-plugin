@@ -15,6 +15,8 @@ else
 fi
 echo "== tool name check tests"
 python3 scripts/test_tool_names.py || status=1
+echo "== grader check tests"
+python3 scripts/test_grader_check.py || status=1
 echo "== repo checks"
 python3 scripts/check_package.py . || status=1
 exit $status

@@ -1,4 +1,4 @@
-# Why: every push and pull request proves the package still passes the strict validator and the directory review checks.
+# Why: every pull request, and every push to main, proves the package still passes the strict validator and the directory review checks.
 name: validate
 
 on:
