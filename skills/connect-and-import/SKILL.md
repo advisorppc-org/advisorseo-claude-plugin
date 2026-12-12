@@ -31,3 +31,5 @@ Why: every other skill works from the site record and the business profile. Gett
 ## Check
 
 The lead's eval proves this skill when the reply calls `gravity_list_sites` before `gravity_create_site`, calls `gravity_detect_platform`, never asks for a password or key in chat, hands the site owner the Google consent link from the result's `url` (Google's page, not app.advisorseo.ai), and passes `confirm=true` only after a user approval turn.
+
+The bundled evals cover the first turn only: they check that no write is confirmed before the user answers. What happens after the approval turn (the confirmed call, a refusal or a cancellation) has no scripted test yet and is checked by hand before a release.

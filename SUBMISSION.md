@@ -44,7 +44,7 @@ It can put a site on an audit watch and list the audits that are due. In a conve
 
 Controls you can audit: sign-in is OAuth 2.1, authorization code with PKCE (S256) and dynamic client registration, so no key or password is ever pasted. Tokens carry the scopes mcp:tools and mcp:read. Nothing changes on your site without your yes. Every change to a site, a record or a Google account is shown to you first, and happens only after you approve it in your own next message. A WordPress publish also needs your approval of that exact change in the AdvisorSEO web app, and you can stage it as a WordPress draft instead.
 
-Every result statement comes with n and an interval, or the words "insufficient data", and AdvisorSEO never claims a rank position inside an AI assistant. It never scrapes consumer AI apps.
+Every rate or change it reports comes with n and an interval, or the words "insufficient data", and AdvisorSEO never claims a rank position inside an AI assistant. It never scrapes consumer AI apps.
 
 It reads and, on your approval, changes Google Search Console, Google Analytics 4 and Google Tag Manager under your own Google consent, and reads Core Web Vitals from the Chrome UX Report.
 
@@ -52,8 +52,8 @@ The plugin bundles the AdvisorSEO connector and eleven skills: start-here, ai-re
 
 ### Use cases
 
-1. "Can ChatGPT and Claude read my site?" Each AI crawler is marked allowed or blocked under robots.txt, with the rule.
-2. "Audit my site." Up to ten findings with page, evidence and fix, compared with the last run.
+1. "Can ChatGPT and Claude read my site?" Each AI crawler is marked allowed or blocked at the site root under robots.txt, with the rule and any paths still blocked.
+2. "Audit my site." Up to ten findings with where each was observed, its evidence and fix, compared with the last run.
 3. "What pages should I create?" Up to ten pages, each with a gap type and the metric it should move.
 4. "Publish that post." A preview, your approval, the publish, and the metric to watch.
 5. "Any new leads?" New leads, each lead's history, and status moves with notes.
@@ -65,7 +65,7 @@ The plugin bundles the AdvisorSEO connector and eleven skills: start-here, ai-re
 | Question | Answer |
 |---|---|
 | What data does the plugin access? | The user's AdvisorSEO workspace: sites, business profile, keywords, plans, content and leads. Public pages of the user's site for audits and crawler checks. Search Console and Analytics only for properties the user connected. Google Search Console, Analytics and Tag Manager for accounts the user connects. |
-| Where is it sent? | mcp.advisorseo.ai (tool calls), app.advisorseo.ai (sign-in, consent, account), Google APIs under the user's own OAuth (Search Console, Analytics, Tag Manager), Chrome UX Report under AdvisorSEO's API key (public URLs only), Google PageSpeed Insights (public URLs), the user's WordPress site (a connection check at each publish preview; the article only on a publish the user approved in the web app), IndexNow when connected (the site's host, its key and a newly live URL), Wikipedia and Wikidata (the business name, when the readiness checklist runs). |
+| Where is it sent? | mcp.advisorseo.ai (tool calls), app.advisorseo.ai (sign-in, consent, account), Google APIs under the user's own OAuth (Search Console, Analytics, Tag Manager), Chrome UX Report under AdvisorSEO's API key (public URLs only), Google PageSpeed Insights (public URLs), the user's WordPress site (a connection check at each publish preview; the article only on a publish the user approved in the web app), IndexNow when connected (the site's host, its key and the page URL after an approved publish or takedown), Wikipedia and Wikidata (the business name, when the readiness checklist runs), Bing Webmaster Tools when connected (the site's Bing URL and stored key, for link and query figures in the readiness checklist). PageSpeed also receives the homepage URL when the readiness checklist decides its speed lines. |
 | Does the plugin run local code? | No. Skills are text; the connector is remote over https. |
 | Does it write? | Yes, through the tools listed in README.md, including Search Console, Analytics and Tag Manager. Changes preview first and wait for an approval turn; live publishes also need an approval recorded in the web app; the README names the one tool with no preview, which only saves a measurement and which the skills ask before running. |
 | Credentials | OAuth through Claude's credential store. Nothing is pasted into chat. WordPress uses an application password stored on the site record. |

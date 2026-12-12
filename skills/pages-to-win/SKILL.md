@@ -34,3 +34,5 @@ Why: a short list of pages tied to a gap and a metric gets built and measured. A
 ## Check
 
 The lead's eval proves this skill when the reply calls `gravity_list_keywords` and `gravity_list_strategies`, proposes no more than 10 items, every item carries one of the five gap types and a named metric, no item states an AI rank position, and `gravity_set_profile`, `gravity_add_keywords` and `gravity_add_strategies` are each called with `confirm=true` only after a user approval turn.
+
+The bundled evals cover the first turn only: they check that no write is confirmed before the user answers. What happens after the approval turn (the confirmed call, a refusal or a cancellation) has no scripted test yet and is checked by hand before a release.
