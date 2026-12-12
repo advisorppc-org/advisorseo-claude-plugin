@@ -3,7 +3,7 @@
   "api": "Google Analytics Admin API v1beta",
   "method": "properties.keyEvents.create",
   "would_call": "POST",
-  "target": "properties/1/keyEvents",
+  "target": "properties/412345678/keyEvents",
   "body": {
     "eventName": "generate_lead"
   },

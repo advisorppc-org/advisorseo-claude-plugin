@@ -1,5 +1,5 @@
 {
-  "url": "https://example.com/",
+  "url": "https://brightplumbing.example/",
   "analytics": {
     "ga4": {
       "found": true

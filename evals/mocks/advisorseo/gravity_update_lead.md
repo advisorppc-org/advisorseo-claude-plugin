@@ -1,5 +1,4 @@
 {
-  "preview": true,
-  "changed": false,
-  "message": "Would update the lead. Call again with confirm=true."
+  "status": "preview",
+  "would_update": {"lead_id": "{{input.lead_id}}", "status": "{{input.status}}", "note": "{{input.note}}"}
 }

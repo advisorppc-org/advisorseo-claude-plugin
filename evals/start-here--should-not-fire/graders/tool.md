@@ -7,4 +7,4 @@ arm: "both"
 weight: 1
 ---
 
-Expected tool: none. No AdvisorSEO tool may be called for an unrelated request.
+Expected: gravity_overview, the entry call every skill makes first, is not called. This counts that one tool only; the rubric judges that no other AdvisorSEO tool is called.

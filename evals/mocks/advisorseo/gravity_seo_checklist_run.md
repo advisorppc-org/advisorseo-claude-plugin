@@ -1,22 +1,67 @@
 {
-  "site_id": "site_7f3a",
-  "passed": 11,
-  "failed": 3,
-  "items": [
-    {
-      "id": "llms_txt",
-      "status": "fail",
-      "detail": "no /llms.txt"
-    },
-    {
-      "id": "sitemap_in_robots",
-      "status": "fail",
-      "detail": "robots.txt has no Sitemap line"
-    },
-    {
-      "id": "answer_first_paragraph",
-      "status": "fail",
-      "detail": "4 of 9 service pages open with no direct answer"
-    }
-  ]
+ "status": "preview",
+ "domain": "brightplumbing.example",
+ "would_decide": [
+  "basics.search_console",
+  "basics.ga4",
+  "basics.seo_plugin",
+  "basics.sitemap",
+  "basics.robots",
+  "basics.manual_actions",
+  "basics.indexability",
+  "keywords.competitors",
+  "keywords.topics",
+  "keywords.ai_prompts",
+  "keywords.map",
+  "keywords.intent",
+  "keywords.questions",
+  "technical.https",
+  "technical.duplicate_versions",
+  "technical.crawl_errors",
+  "technical.site_speed",
+  "technical.broken_links",
+  "technical.http_links",
+  "technical.mobile",
+  "technical.urls",
+  "technical.structured_data",
+  "technical.crawl_depth",
+  "technical.temp_redirects",
+  "technical.redirects",
+  "content.titles",
+  "content.metas",
+  "content.h1",
+  "content.optimize",
+  "content.audit",
+  "content.alt_text",
+  "content.internal_links",
+  "content.cannibalization",
+  "content.orphan_pages",
+  "content.freshness",
+  "links.backlinks",
+  "links.backlink_gap",
+  "links.mentions",
+  "links.new_opportunities",
+  "links.gbp",
+  "ai.visibility",
+  "ai.structure",
+  "ai.llmstxt"
+ ],
+ "would_fetch": [
+  "homepage",
+  "robots.txt",
+  "sitemap",
+  "llms.txt",
+  "bing_links",
+  "bing_queries",
+  "brand",
+  "citability",
+  "crawl",
+  "keywords",
+  "llmstxt_draft",
+  "pagespeed",
+  "platform",
+  "topics",
+  "versions"
+ ],
+ "note": "call again with confirm=true to execute; lines already decided in an open run are skipped"
 }

@@ -1,6 +1,11 @@
 {
-  "preview": true,
-  "changed": false,
-  "message": "Would start an audit of brightplumbing.example. Call again with confirm=true to run.",
-  "run_id": "run_1015"
+  "status": "preview",
+  "would_audit": "brightplumbing.example",
+  "fetches": [
+    "https://brightplumbing.example/",
+    "https://brightplumbing.example/robots.txt",
+    "https://brightplumbing.example/sitemap.xml",
+    "https://brightplumbing.example/llms.txt"
+  ],
+  "note": "call again with confirm=true to execute"
 }

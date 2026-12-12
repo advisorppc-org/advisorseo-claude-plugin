@@ -10,7 +10,7 @@ Why: these are the rules the directory review and the strict validator apply.
 - No tracked `.zip`, `.pdf`, `.ico` or other non-image binary, and no file over 256 KiB. `dist/` is ignored.
 - Listing copy, skills, README and manifests never say the codename or the parent company name; tool names such as `gravity_overview` may appear in tool-call examples only. `scripts/validate.sh` enforces this.
 - Skills name only tools deployed on mcp.advisorseo.ai today. Skills that need undeployed tools wait in `docs/ROADMAP.md`.
-- Gate: `scripts/validate.sh` (runs `claude plugin validate --strict .` when the CLI is present, plus the repo checks). CI runs it on every push and pull request.
+- Gate: `scripts/validate.sh` (runs `claude plugin validate --strict .` when the CLI is present, plus the repo checks). CI runs it on pull requests and on pushes to `main`.
 - Evals: `evals/`, run by the lead on a seat before each release, never in CI.
 
 ## Build receipts

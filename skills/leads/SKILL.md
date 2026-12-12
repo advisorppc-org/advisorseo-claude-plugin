@@ -3,7 +3,7 @@ name: leads
 description: Use for the leads a website has captured, for example "any new leads", "who came in this week", "show my enquiries", "mark that lead contacted", "add a note to this lead", "what happened with the Johnson lead", or "how is the pipeline looking". Lists new leads, opens one with its full history, and moves leads through new, contacted, qualified, converted or lost with a note on each move.
 license: MIT
 metadata:
-  version: 0.3.0
+  version: 0.3.1
 ---
 
 # Leads
@@ -30,3 +30,5 @@ Why: a lead status is a record of what happened. Keeping it true is what lets th
 ## Check
 
 The lead's eval proves this skill when the reply calls `gravity_list_leads`, any `gravity_update_lead` call with `confirm=true` follows a user approval turn and carries a note, only the five valid statuses appear, and any reported rate has an n plus an interval or "insufficient data".
+
+Of these checks, the bundled evals run only the first-turn ones: that no write is confirmed before the user answers. The checks after the approval turn (the confirmed call, a refusal or a cancellation) have no scripted test yet; the maintainers run them by hand before a release.
