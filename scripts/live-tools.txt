@@ -37,6 +37,7 @@ advisorseo_record_seo_fix
 advisorseo_save_typed_content
 advisorseo_set_gtm_container
 advisorseo_social
+advisorseo_social_view
 advisorseo_targets_feed
 advisorseo_topic_gaps
 advisorseo_topic_set
@@ -48,7 +49,6 @@ ga4_accounts_change_history
 ga4_accounts_get
 ga4_accounts_get_data_sharing
 ga4_accounts_list
-ga4_accounts_patch
 ga4_ads_links_create
 ga4_ads_links_delete
 ga4_ads_links_list
@@ -150,12 +150,10 @@ ga4_mp_secrets_delete
 ga4_mp_secrets_get
 ga4_mp_secrets_list
 ga4_mp_secrets_patch
-ga4_properties_create
 ga4_properties_get
 ga4_properties_list
 ga4_properties_patch
 ga4_realtime_report
-ga4_rollup_create
 ga4_rollup_links_create
 ga4_rollup_links_delete
 ga4_rollup_links_get
@@ -187,7 +185,6 @@ ga4_subprop_filters_delete
 ga4_subprop_filters_get
 ga4_subprop_filters_list
 ga4_subprop_filters_patch
-ga4_subprop_provision
 ga4_subprop_sync_get
 ga4_subprop_sync_list
 ga4_subprop_sync_patch
@@ -276,7 +273,6 @@ gtm_clients_list
 gtm_clients_revert
 gtm_clients_update
 gtm_containers_combine
-gtm_containers_create
 gtm_containers_get
 gtm_containers_list
 gtm_containers_lookup

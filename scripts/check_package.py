@@ -13,12 +13,16 @@ from pathlib import Path
 
 from tool_names import QUALIFIER, unknown_tools
 from grader_check import JS_FLAGS, js_compile_errors, js_patterns, parse_header
+from agent_check import agent_errors
 
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
 errors: list[str] = []
 # Regenerated from the connector source registry (every name its /mcp server registers by
 # default), not from a live tools/list. A skill may name only these.
 LIVE = set((ROOT / "scripts/live-tools.txt").read_text().split())
+# The plain reads among them: read-only hint and no `confirm` argument. An agent's steps may
+# name only these, because an agent cannot ask the user for approval.
+READS = set((ROOT / "scripts/read-tools.txt").read_text().split())
 ALLOWED_FM = {"name", "description", "license", "metadata"}
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg"}
 BANNED_EXT = {".zip", ".pdf", ".ico", ".tar", ".gz", ".tgz", ".exe", ".bin", ".dll", ".so", ".dylib", ".jar", ".whl"}
@@ -81,7 +85,7 @@ for name, srv in mcp.get("mcpServers", mcp).items():
         fail(f".mcp.json: {name} uses an unpinned launcher")
 
 # 3. Layout
-for d in ("commands", "agents", "hooks", "bin"):
+for d in ("commands", "hooks", "bin"):
     if (ROOT / d).exists():
         fail(f"top-level {d}/ is not allowed in this plugin")
 if (ROOT / "CLAUDE.md").exists():
@@ -117,6 +121,20 @@ for s in skills:
         fail(f"{s.relative_to(ROOT)}: names {tool}, which the connector does not register")
     listing_words(s, text)
 
+# 4b. Agents
+# Why: agents load in Cowork and Claude Code and run without a turn in which the user can
+# approve anything, so each one is read-only and its steps may name plain reads only.
+if READS - LIVE:
+    fail(f"scripts/read-tools.txt: {sorted(READS - LIVE)} not in scripts/live-tools.txt")
+agents = sorted((ROOT / "agents").glob("*.md")) if (ROOT / "agents").exists() else []
+if (ROOT / "agents").exists() and [p for p in (ROOT / "agents").rglob("*") if p.is_file() and p not in agents]:
+    fail("agents/: only agents/<name>.md files are allowed")
+for a in agents:
+    text = a.read_text()
+    for e in agent_errors(a.stem, text, LIVE, READS):
+        fail(f"{a.relative_to(ROOT)}: {e}")
+    listing_words(a, text)
+
 # 5. Listing copy
 # Why: hype words and unmeasured claims are what an auditing buyer or reviewer rejects first.
 BANNED = [r"\bguarantee(d|s)?\b", r"#1\b", r"\binstant(ly)?\b", r"\brevolutionary\b", r"\bAI rank"]
@@ -138,7 +156,7 @@ for f in ("README.md", "SUBMISSION.md", ".claude-plugin/plugin.json", ".claude-p
     listing_words(p, p.read_text())
     banned_words(p, p.read_text())
 # Skills may name "AI rank" only inside the rule that forbids stating one.
-for s in skills:
+for s in skills + agents:
     banned_words(s, s.read_text(), allow_ai_rank=True)
 for tool in sorted(unknown_tools((ROOT / "README.md").read_text(), LIVE)):
     fail(f"README.md: names {tool}, which the connector does not register")
@@ -202,7 +220,7 @@ for g, header in HEADERS.items():
 for ident, err in js_compile_errors(to_compile):
     fail(f"{ident}: pattern does not compile as JavaScript: {err}")
 
-print(f"skills: {len(skills)}; README words outside code: {words}; tracked files: {len(tracked())}; "
+print(f"skills: {len(skills)}; agents: {len(agents)}; README words outside code: {words}; tracked files: {len(tracked())}; "
       f"grader headers: {len(HEADERS)}; patterns compiled as JavaScript: {len(to_compile)}")
 if errors:
     print("FAIL")

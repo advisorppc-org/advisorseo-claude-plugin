@@ -10,11 +10,15 @@ if command -v claude >/dev/null 2>&1; then
   claude plugin validate --strict .claude-plugin/plugin.json || status=1
   echo "== claude plugin validate --strict skills"
   claude plugin validate --strict skills || status=1
+  echo "== claude plugin validate --strict agents"
+  claude plugin validate --strict agents || status=1
 else
   echo "== claude CLI not found; skipping the CLI validator (repo checks still run)"
 fi
 echo "== tool name check tests"
 python3 scripts/test_tool_names.py || status=1
+echo "== agent check tests"
+python3 scripts/test_agent_check.py || status=1
 echo "== grader check tests"
 python3 scripts/test_grader_check.py || status=1
 echo "== repo checks"

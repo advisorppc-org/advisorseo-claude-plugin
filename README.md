@@ -2,7 +2,7 @@
 
 Get found in Google and in AI assistants, with controls your security team can check. AdvisorSEO checks whether AI crawlers can read your site, audits it, picks the pages most worth winning, and changes nothing on your site until you approve a preview. Controls: sign-in is OAuth 2.1 (authorization code with PKCE S256 and dynamic client registration, so no key is ever pasted), tokens carry the scopes `mcp:tools` and `mcp:read`, every site write needs your approval in a separate turn, and the data-handling table below lists every place your data goes. Every rate or change it reports comes with n and an interval, or the words "insufficient data".
 
-This repository is the AdvisorSEO plugin for Claude Code, claude.ai and Claude Desktop. It bundles the AdvisorSEO connector (`https://mcp.advisorseo.ai/mcp`) and eleven skills that know how to use it well.
+This repository is the AdvisorSEO plugin for Claude Code, claude.ai and Claude Desktop. It bundles the AdvisorSEO connector (`https://mcp.advisorseo.ai/mcp`) and eleven skills that know how to use it well, plus three read-only agents for Cowork and Claude Code.
 
 Why: one install gives Claude both the connector and the know-how, so the first answer is a useful one and no change reaches a live site without your yes.
 
@@ -69,6 +69,20 @@ Why: each skill answers one question a site owner actually asks, and Claude pick
 | core-web-vitals | "Is my site fast?" | Real-user field data, its history, and lab tests, each labelled by source |
 
 Every skill reports a rate or a change with its sample size plus an interval, or says "insufficient data"; a yes-or-no reading, such as a crawler allowed by robots.txt, is reported as read. No skill ever claims a rank position inside an AI assistant, and no skill queries or scrapes consumer AI apps.
+
+## Agents
+
+Why: a site review or a period comparison takes many reads. An agent does that reading in its own context and hands back only the findings, so the main conversation stays short.
+
+Agents load in Cowork and Claude Code. Chat in claude.ai ignores a plugin's agents, except in a conversation with the unified Claude experience, so in chat the skills above do the same work in the conversation itself.
+
+| Agent | Ask for it like this | What comes back |
+|---|---|---|
+| site-health-reviewer | "Review my site in the background and report back" | Stored audit findings with evidence, AI crawler access per bot, the stored readiness checklist, field Core Web Vitals and the tracking seen on the homepage |
+| search-performance-analyst | "Compare this month with last month in search" | Search Console and GA4 numbers for both windows, each with its source and sample size |
+| tracking-auditor | "Audit my tracking setup" | Gaps in the Tag Manager container and the GA4 setup, each with the object name and the setting as read |
+
+Every agent is read-only. An agent cannot ask you for approval, so its steps name only tools that read, and it is told never to pass `confirm=true`. Anything that needs your yes, such as a fresh audit, a sitemap submission or a new tag, comes back under "Needs your approval" and runs in the main conversation through the skill that previews it first. This is a rule in each agent's instructions, checked on every change to this repository. It is not a lock on the connector.
 
 ## From finding to result
 

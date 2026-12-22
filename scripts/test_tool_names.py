@@ -80,7 +80,9 @@ class PackageCheck(unittest.TestCase):
     def test_stale_submission_count_fails(self):
         rc, out = self.run_check("scripts/live-tools.txt", "gravity_extra_tool\n")
         self.assertEqual(rc, 1)
-        self.assertIn("SUBMISSION.md: tool count must equal the 359 names", out)
+        # One more than the committed inventory, whatever its size.
+        names = len((REPO / "scripts/live-tools.txt").read_text().split()) + 1
+        self.assertIn(f"SUBMISSION.md: tool count must equal the {names} names", out)
 
 
 if __name__ == "__main__":

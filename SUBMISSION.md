@@ -12,7 +12,7 @@ Order: submit the MCP connector first, then the plugin paired with it. Updates s
 | Server URL | https://mcp.advisorseo.ai/mcp |
 | Transport | Streamable HTTP, https only |
 | Authentication | OAuth (sign-in and consent at app.advisorseo.ai) |
-| Tool count | 358 (the default tool registry of the connector source, counted from `scripts/live-tools.txt`; check the deployed `tools/list` before quoting a live count) |
+| Tool count | 354 (the default tool registry of the connector source, counted from `scripts/live-tools.txt`; check the deployed `tools/list` before quoting a live count) |
 
 ## 2. Plugin submission
 
@@ -48,7 +48,7 @@ Every rate or change it reports comes with n and an interval, or the words "insu
 
 It reads and, on your approval, changes Google Search Console, Google Analytics 4 and Google Tag Manager under your own Google consent, and reads Core Web Vitals from the Chrome UX Report.
 
-The plugin bundles the AdvisorSEO connector and eleven skills: start-here, ai-readiness-check, site-audit, pages-to-win, approve-and-measure-change, connect-and-import, leads, search-console, analytics-ga4, tag-manager-tracking and core-web-vitals.
+The plugin bundles the AdvisorSEO connector and eleven skills: start-here, ai-readiness-check, site-audit, pages-to-win, approve-and-measure-change, connect-and-import, leads, search-console, analytics-ga4, tag-manager-tracking and core-web-vitals. In Cowork and Claude Code it also adds three read-only agents that gather a report in the background: site-health-reviewer, search-performance-analyst and tracking-auditor.
 
 ### Use cases
 

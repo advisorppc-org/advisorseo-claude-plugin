@@ -6,7 +6,8 @@ Why: this file was the repo-root CLAUDE.md. A root CLAUDE.md is not loaded by a 
 
 Why: these are the rules the directory review and the strict validator apply.
 
-- Plugin files: `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json`, `skills/<name>/SKILL.md`, `icon.png`, `README.md`, `LICENSE`. No `commands/`, `agents/`, `hooks/` or top-level `bin/` (chat and Cowork refuse a plugin with `bin/`; agents and hooks are ignored in claude.ai chat).
+- Plugin files: `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json`, `skills/<name>/SKILL.md`, `agents/<name>.md`, `icon.png`, `README.md`, `LICENSE`. No `commands/`, `hooks/` or top-level `bin/` (chat and Cowork refuse a plugin with `bin/`; hooks are ignored in claude.ai chat).
+- Agents load in Cowork and Claude Code; claude.ai chat ignores them except in the unified Claude experience. An agent cannot ask the user for approval, so every agent is read-only: its Steps name only tools in `scripts/read-tools.txt` (read-only hint and no `confirm` argument in the connector's tool list), and `scripts/agent_check.py` fails the package otherwise. Regenerate `scripts/read-tools.txt` together with `scripts/live-tools.txt`.
 - No tracked `.zip`, `.pdf`, `.ico` or other non-image binary, and no file over 256 KiB. `dist/` is ignored.
 - Listing copy, skills, README and manifests never say the codename or the parent company name; tool names such as `gravity_overview` may appear in tool-call examples only. `scripts/validate.sh` enforces this.
 - Skills name only tools deployed on mcp.advisorseo.ai today. Skills that need undeployed tools wait in `docs/ROADMAP.md`.
